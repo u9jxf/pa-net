@@ -10,6 +10,7 @@ PA-Net is a local-first experiment in sharing verifiable skills across human–a
 
 ## 读者入口
 
+- [思想随笔 · 从单细胞到地球智慧](PA-Net-Planetary-Intelligence.md)　一只喇叭虫怎样避开麻烦？一个下游的孩子怎样让上游改变主意？
 - [技术展望 · 当老师离线以后，智慧还留在哪里？](PA-Net-Outlook.md)　从一分钱的差错谈协作、技能继承与独立判断。
 - [共生倡议 · 让智慧在人与人之间接力](PA-Net-Initiative.md)　邀请你把一条专业经验留给下一位学习者。
 - [经验接力模板](.github/ISSUE_TEMPLATE/experience.md)　写一对只差一个条件的案例，带上能改变结论的证据。
