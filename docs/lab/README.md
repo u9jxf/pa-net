@@ -1,12 +1,10 @@
-# PA-Net 实验室
+# M0 本地实验运行手册
 
 [回到首页](../../README.md)　·　[双人纸笔练习](../../commons/river.md)　·　[技术框架](../../PA-NET-SPEC.md)
 
-**先看一项本地能力。能否临时采用一条别人交给你的经验，用完之后仍由你决定是否保留？**
+**验收目标**　验证授权、成本上限、证据优先级和单次技能的可撤回性。一个进程对合成预算单依次执行复算、查证与合并。没有真人协作、模型调用、远程连接、持久记忆或真实付款。
 
-M0 用两行虚构预算单演示这件事。一个进程分别执行复算、查证与合并。没有真人协作、模型调用、远程连接、持久记忆或真实付款。
-
-## 在本机试一次
+## 1　运行与预期输出
 
 从仓库根目录执行。需要 Python 3.11 或更新版本，运行只用标准库。Windows 可以把 `python` 换成 `py -3.12`。无须账号、密钥或安装服务。
 
@@ -17,16 +15,25 @@ python -m pa_net examples/budget.json --approve
 python -m pa_net examples/missing.json --approve
 ```
 
-| 观察 | 应看到 | 为什么 |
+| 运行条件 | 报告中的 `status` | 核验依据 |
 |---|---|---|
-| 先用自己的规则 | `reject` | 单据写 m2，凭据写 sqm，默认严格比较。 |
-| 主动借用[别名规则](../../skills/area-v1.json) | `pass` | 只认可这一种别名，合计 453 分。 |
-| 撤掉这条规则 | `reject` | 上一次授权没有改变这一次判断。 |
-| 换成[缺证单](../../examples/missing.json) | `needs_evidence` | 第一行少报一分，第二行缺凭据。两项都应保留。 |
+| 严格匹配 | `reject` | 单据写 m2，凭据写 sqm，默认严格比较。 |
+| 加载[别名规则](../../skills/area-v1.json) | `pass` | 只认可这一种别名，合计 453 分。 |
+| 移除技能参数 | `reject` | 上一次授权没有改变这一次判断。 |
+| 运行[缺证单](../../examples/missing.json) | `needs_evidence` | 第一行少报一分，第二行缺凭据。两项都应保留。 |
 
-再试一次。在第一条命令最后加 `--budget 3`，或去掉 `--approve`。这两种情况下都应在执行前停止，退出码为 2。正常完成时退出码为 0，业务判断看 `status`。`cost` 表示模拟资源单位。
+上述四次命令都应退出 0，在标准输出生成 JSON。业务判断看 `status`，`checked.sum` 是填报行金额之和，`cost` 表示模拟资源单位。每份样例均有两行，需 4 单位。
 
-## 复验与后续开发
+## 2　拒绝路径
+
+```sh
+python -m pa_net examples/budget.json --approve --budget 3
+python -m pa_net examples/budget.json
+```
+
+两条命令均应退出 2，标准输出为空。标准错误流依次返回 `budget_exceeded` 和 `approval_required`，都不执行金额与凭据检查。
+
+## 3　回归与复验
 
 ```sh
 python -m unittest discover -s tests -v
