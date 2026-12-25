@@ -8,6 +8,9 @@ If a skill took you ten years to learn, what could you leave behind for someone 
 
 A person and the AI partner they authorize form one PA node. A person chooses what to pursue, what stays private and when to stop. A partner helps remember attempts, test ideas and find collaborators. A school might share a server. A craftsperson might use a single laptop. Each should be able to change models without losing a lifetime of work.
 
+**[After the Eighth Round](PA-Net-After-the-Eighth-Round.en.md) · [中文](PA-Net-After-the-Eighth-Round.md)**<br>
+None of the sixteen lamps can count to eight. How does the ring reproduce any pattern in the eighth round? A small experiment leads to a conjecture about how artificial general intelligence might emerge.
+
 ## What keeps it alive?
 
 - **A livelihood.** Account for power, equipment, money and human time. Agree on who covers costs. Keep a place in the budget for the people who maintain shared records, even in uneventful years.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十六盏灯 / Sixteen Lamps · PA-Net</title>
+<style>
+  :root { color-scheme: dark; background: #081d30; color: #e5f4f2; font: 100%/1.55 system-ui, sans-serif }
+  body { max-width: 42rem; margin: auto; padding: clamp(12px, 4vw, 44px) }
+  header { display: flex; justify-content: space-between; align-items: center; color: #76f2d6; letter-spacing: .13em }
+  h1 { margin: .2em 0; color: #fff8e8; font: bold clamp(2rem, 7vw, 3rem)/1.3 Georgia, "Songti SC", serif }
+  p { margin: .7em 0 1em }
+  button { font: inherit; font-size: .9rem; min-height: 44px; padding: .25rem; color: inherit; background: transparent; border: 1px solid #467482; border-radius: 8px; cursor: pointer }
+  #language { padding-inline: 1rem; border: 0; text-decoration: underline; text-underline-offset: .3em }
+  button:focus-visible { outline: 2px solid #ffd486; outline-offset: 2px }
+  button:hover { background: #153e51 }
+  button[aria-pressed=true] { color: #081d30; background: #76f2d6; border-color: transparent; font-weight: bold }
+  #choices { display: grid; grid-template-columns: 1fr .85fr 1.6fr; gap: 6px }
+  #rule { color: #c8dae1; font-size: .94rem; min-height: 3.1em }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  th, td { text-align: center; padding: 0; height: clamp(25px, 5.5vw, 40px) }
+  th { font-size: .9rem; font-weight: normal; color: #bdd2db }
+  thead th { font-size: clamp(.69rem, 2.6vw, .86rem); border-bottom: 1px solid #375a6c }
+  thead th:first-child { width: 3.5em; text-align: left }
+  thead th:last-child { width: 2.7em; text-align: right }
+  tr > :last-child { text-align: right }
+  tbody tr:last-child { background: #10354a }
+  thead th:nth-child(10), .cut, #result { color: #ffd486; font-weight: bold }
+  td.off::after, td.on::after { content: ""; display: block; aspect-ratio: 1; margin: auto; border-radius: 50%; width: 30%; background: #436274 }
+  td.on::after { width: 75%; background: #76f2d6; box-shadow: 0 0 9px #76f2d644 }
+  @media (max-width: 360px) { button { font-size: .8rem } }
+</style>
+<body>
+<header><strong>PA-NET</strong><button id="language"></button></header>
+<main>
+  <h1></h1>
+  <p id="intro"></p>
+  <div id="choices" role="group">
+    <button data-mode="majority"></button>
+    <button data-mode="odd"></button>
+    <button data-mode="cut"></button>
+  </div>
+  <p id="rule"></p>
+  <table aria-describedby="rule">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+  <p id="result" role="status"></p>
+  <noscript>请在浏览器中启用 JavaScript。 / Please enable JavaScript in your browser.</noscript>
+</main>
+<script>
+  const words = {
+    zh: {
+      title: "十六盏灯", language: "English", group: "选择实验",
+      intro: "十六盏灯围成一圈，起初只有 0 号亮。每轮，每盏灯都数一数上一轮自己和左右邻居中有几盏亮着。所有灯同时更新。",
+      round: "轮次", lit: "亮灯", on: "亮", off: "灭", changed: "手动熄灭",
+      majority: ["多数亮", "规则 232 · 三盏中至少有两盏亮，下一轮这盏灯才亮。", "从第 1 轮起，所有灯都灭了。"],
+      odd: ["奇数亮", "规则 150 · 三盏中有一盏或三盏亮，下一轮这盏灯才亮。", "第 8 轮，只有 0 号灯亮，又回到了起点。"],
+      cut: ["奇数亮＋干预", "按奇数规则运行。第 4 轮更新后，手动熄灭 0 号灯（×），再继续四轮。", "第 8 轮，只有 4 号和 12 号灯亮。"]
+    },
+    en: {
+      title: "Sixteen Lamps", language: "中文", group: "Choose an experiment",
+      intro: "Sixteen lamps form a ring. Only lamp 0 starts on. Each lamp checks its own state and those of its two neighbors in the previous round. All lamps update together.",
+      round: "Round", lit: "Lit", on: "On", off: "Off", changed: "Switched off by hand",
+      majority: ["Majority", "Rule 232 · A lamp lights up if at least two of the three were on.", "All lamps go dark in round 1 and stay dark."],
+      odd: ["Odd", "Rule 150 · A lamp lights up if one or three of the lamps were on.", "In round 8, lamp 0 shines alone again."],
+      cut: ["Odd + switch off", "Use the odd rule. Just after round 4, switch off lamp 0 by hand (×). Run four more rounds.", "In round 8, only lamps 4 and 12 are on."]
+    }
+  };
+  const select = selector => document.querySelector(selector);
+  const language = select("#language");
+  const table = select("table");
+  const order = Array.from({length: 16}, (_, i) => (i + 8) % 16);
+  let lang = /^zh/i.test(navigator.language) ? "zh" : "en";
+  let mode = "odd";
+
+  function addHeading(row, label, scope) {
+    const th = document.createElement("th");
+    th.textContent = label;
+    th.scope = scope;
+    row.append(th);
+  }
+
+  function draw() {
+    const w = words[lang];
+    document.documentElement.lang = lang;
+    language.lang = lang === "zh" ? "en" : "zh";
+    language.textContent = w.language;
+    select("h1").textContent = w.title;
+    select("#intro").textContent = w.intro;
+    select("#choices").setAttribute("aria-label", w.group);
+    for (const button of document.querySelectorAll("[data-mode]")) {
+      button.textContent = w[button.dataset.mode][0];
+      button.setAttribute("aria-pressed", String(mode === button.dataset.mode));
+    }
+    select("#rule").textContent = w[mode][1];
+    table.setAttribute("aria-label", w[mode][0]);
+    table.tHead.replaceChildren();
+    const head = table.tHead.insertRow();
+    for (const label of [w.round, ...order, w.lit]) addHeading(head, label, "col");
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    let lamps = Array.from({length: 16}, (_, i) => Number(i === 0));
+    for (let t = 0; t <= 8; t++) {
+      if (t > 0) {
+        lamps = lamps.map((lamp, i, previous) => {
+          const n = previous[(i + 15) % 16] + lamp + previous[(i + 1) % 16];
+          return mode === "majority" ? Number(n >= 2) : n % 2;
+        });
+      }
+      const cut = mode === "cut" && t === 4;
+      if (cut) lamps[0] = 0;
+      const row = body.insertRow();
+      addHeading(row, t, "row");
+      for (const i of order) {
+        const cell = row.insertCell();
+        const marked = cut && i === 0;
+        if (marked) cell.textContent = "×";
+        cell.className = marked ? "cut" : lamps[i] ? "on" : "off";
+        cell.setAttribute("aria-label", marked ? w.changed : w[cell.className]);
+      }
+      row.insertCell().textContent = lamps.reduce((sum, bit) => sum + bit, 0);
+    }
+    select("#result").textContent = w[mode][2];
+  }
+
+  language.onclick = () => { lang = language.lang; draw(); };
+  for (const button of document.querySelectorAll("[data-mode]")) {
+    button.onclick = () => { mode = button.dataset.mode; draw(); };
+  }
+  draw();
+</script>
+</body>
+</html>

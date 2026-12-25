@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 436" width="896" height="436" role="img" aria-labelledby="t d">
+<title id="t">规则 150 的两次实验 · Two runs of Rule 150</title>
+<desc id="d">第 0 至 8 轮。A 回到仅 0 号亮。B 在第 4 轮关掉 0 号灯，最终仅 4、12 号亮。Rounds 0–8. A returns to lamp 0 alone. In B, switching off lamp 0 after round 4 leaves only lamps 4 and 12 lit in round 8.</desc>
+<rect width="896" height="436" rx="18" fill="#081f31"/>
+<path fill="#10374a" d="M0 378h896v40H0z"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="28" fill="#b4d3df">
+<g fill="#fff8e8" font-weight="bold" font-size="34"><text x="224" y="40">A</text><text x="672" y="40">B</text></g>
+<text x="44" y="76">8</text><text x="140" y="76">12</text><text x="236" y="76">0</text><text x="332" y="76">4</text>
+<text x="492" y="76">8</text><text x="588" y="76">12</text><text x="684" y="76">0</text><text x="780" y="76">4</text>
+<path stroke="#6b8a99" stroke-width="2" d="M44 82v6M140 82v6M236 82v6M332 82v6M492 82v6M588 82v6M684 82v6M780 82v6"/>
+<g font-size="30" font-weight="bold">
+<text x="448" y="120" fill="#fff8e8">0</text>
+<text x="448" y="156">1</text>
+<text x="448" y="192">2</text>
+<text x="448" y="228">3</text>
+<text x="448" y="264" fill="#ffcf7c">4</text>
+<text x="448" y="300">5</text>
+<text x="448" y="336">6</text>
+<text x="448" y="372">7</text>
+<text x="448" y="408" fill="#fff8e8">8</text>
+</g></g>
+<g fill="none" stroke-linecap="round">
+<path stroke="#385667" stroke-width="10" stroke-dasharray=".01 23.99" d="M44 110h361M44 146h361M44 182h361M44 218h361M44 254h361M44 290h361M44 326h361M44 362h361M44 398h361M492 110h361M492 146h361M492 182h361M492 218h361M492 254h361M492 290h361M492 326h361M492 362h361M492 398h361"/>
+<g stroke="#76f2d6" stroke-width="19">
+<path transform="translate(0 110)" d="M236 0h.01"/>
+<path transform="translate(0 146)" d="M212 0h.01M236 0h.01M260 0h.01"/>
+<path transform="translate(0 182)" d="M188 0h.01M236 0h.01M284 0h.01"/>
+<path transform="translate(0 218)" d="M164 0h.01M188 0h.01M236 0h.01M284 0h.01M308 0h.01"/>
+<path transform="translate(0 254)" d="M140 0h.01M236 0h.01M332 0h.01"/>
+<path transform="translate(0 290)" d="M116 0h.01M140 0h.01M164 0h.01M212 0h.01M236 0h.01M260 0h.01M308 0h.01M332 0h.01M356 0h.01"/>
+<path transform="translate(0 326)" d="M92 0h.01M140 0h.01M236 0h.01M332 0h.01M380 0h.01"/>
+<path transform="translate(0 362)" d="M68 0h.01M92 0h.01M140 0h.01M164 0h.01M212 0h.01M236 0h.01M260 0h.01M308 0h.01M332 0h.01M380 0h.01M404 0h.01"/>
+<path transform="translate(0 398)" d="M236 0h.01"/>
+<path transform="translate(0 110)" d="M684 0h.01"/>
+<path transform="translate(0 146)" d="M660 0h.01M684 0h.01M708 0h.01"/>
+<path transform="translate(0 182)" d="M636 0h.01M684 0h.01M732 0h.01"/>
+<path transform="translate(0 218)" d="M612 0h.01M636 0h.01M684 0h.01M732 0h.01M756 0h.01"/>
+<path transform="translate(0 254)" d="M588 0h.01M780 0h.01"/>
+<path transform="translate(0 290)" d="M564 0h.01M588 0h.01M612 0h.01M756 0h.01M780 0h.01M804 0h.01"/>
+<path transform="translate(0 326)" d="M540 0h.01M588 0h.01M636 0h.01M732 0h.01M780 0h.01M828 0h.01"/>
+<path transform="translate(0 362)" d="M516 0h.01M540 0h.01M588 0h.01M636 0h.01M660 0h.01M708 0h.01M732 0h.01M780 0h.01M828 0h.01M852 0h.01"/>
+<path transform="translate(0 398)" d="M588 0h.01M780 0h.01"/>
+</g>
+<path stroke="#ffcf7c" stroke-width="5" d="M676 246l16 16m0-16l-16 16"/>
+</g>
+</svg>
