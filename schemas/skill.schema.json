@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PA-Net M0 allowlisted skill",
+  "const": {
+    "id": "area-v1",
+    "kind": "unit-alias",
+    "aliases": {
+      "sqm": "m2"
+    }
+  }
+}

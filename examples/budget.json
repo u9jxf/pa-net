@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "task_id": "demo-01",
+  "items": [
+    {"id": "a", "ref": "p1", "qty": "2.500", "unit": "m2", "rate": 101, "amount": 253},
+    {"id": "b", "ref": "p2", "qty": "1", "unit": "pc", "rate": 200, "amount": 200}
+  ],
+  "sources": {"p1": "sqm", "p2": "pc"},
+  "total": 453
+}

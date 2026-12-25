@@ -1,0 +1,29 @@
+[
+  {
+    "input": "examples/budget.json", "skill": null,
+    "expected": {
+      "version": "0.1", "task_id": "demo-01", "status": "reject",
+      "events": ["authorized", "amounts", "sources", "merge"],
+      "cost": 4, "checked": {"sum": 453, "refs": ["p1", "p2"]}, "skill": null,
+      "findings": [{"code": "unit", "row": "a", "actual": "m2", "expected": "sqm", "ref": "p1"}]
+    }
+  },
+  {
+    "input": "examples/budget.json", "skill": "skills/area-v1.json",
+    "expected": {
+      "version": "0.1", "task_id": "demo-01", "status": "pass",
+      "events": ["authorized", "amounts", "sources", "merge"],
+      "cost": 4, "checked": {"sum": 453, "refs": ["p1", "p2"]}, "skill": "area-v1", "findings": []
+    }
+  },
+  {
+    "input": "examples/missing.json", "skill": null,
+    "expected": {
+      "version": "0.1", "task_id": "demo-02", "status": "needs_evidence",
+      "events": ["authorized", "amounts", "sources", "merge"],
+      "cost": 4, "checked": {"sum": 452, "refs": ["p1"]}, "skill": null,
+      "findings": [{"code": "amount", "row": "a", "actual": 252, "expected": 253},
+                   {"code": "missing", "row": "b", "ref": "p2"}]
+    }
+  }
+]

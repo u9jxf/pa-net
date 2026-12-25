@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PA-Net M0 successful execution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "task_id",
+    "cost",
+    "skill",
+    "events",
+    "status",
+    "checked",
+    "findings"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "task_id": {
+      "$ref": "#/$defs/id"
+    },
+    "cost": {
+      "type": "integer",
+      "multipleOf": 2,
+      "minimum": 2,
+      "maximum": 1000
+    },
+    "skill": {
+      "enum": [
+        null,
+        "area-v1"
+      ]
+    },
+    "events": {
+      "const": [
+        "authorized",
+        "amounts",
+        "sources",
+        "merge"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "reject",
+        "needs_evidence"
+      ]
+    },
+    "checked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sum",
+        "refs"
+      ],
+      "properties": {
+        "sum": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"
+    },
+    "finding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "row",
+            "actual",
+            "expected"
+          ],
+          "properties": {
+            "code": {
+              "const": "amount"
+            },
+            "row": {
+              "$ref": "#/$defs/id"
+            },
+            "actual": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expected": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "actual",
+            "expected"
+          ],
+          "properties": {
+            "code": {
+              "const": "total"
+            },
+            "actual": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expected": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "rows",
+            "ref"
+          ],
+          "properties": {
+            "code": {
+              "const": "duplicate"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "ref": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "row",
+            "ref"
+          ],
+          "properties": {
+            "code": {
+              "const": "missing"
+            },
+            "row": {
+              "$ref": "#/$defs/id"
+            },
+            "ref": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "row",
+            "ref",
+            "actual",
+            "expected"
+          ],
+          "properties": {
+            "code": {
+              "const": "unit"
+            },
+            "row": {
+              "$ref": "#/$defs/id"
+            },
+            "ref": {
+              "$ref": "#/$defs/id"
+            },
+            "actual": {
+              "$ref": "#/$defs/id"
+            },
+            "expected": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "pa-net-lab"
+version = "0.1.0"
+description = "Local-first Person-Agent collaboration and evaluation lab"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+dependencies = []
+
+[tool.uv]
+package = false
