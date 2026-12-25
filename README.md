@@ -1,59 +1,44 @@
-# PA-Net
+# PA-Net · 人与智能体共生网络
 
-**人与智能体共生网络 · Person–Agent Network**
+![让每个人的成长成为文明的记忆。一个人和自己的智能伙伴组成一个 PA 节点，许多这样的节点彼此相连。](docs/assets/pa-net.svg)
 
-让智能分布于每个人，让每个人拥有自主成长的智能伙伴，让每个个体的进步成为人类文明可以继承的财富。让知识跨越世代，让技术服务生命，让不同文明能够和而不同、彼此成就。
+**[十分钟试一次](commons/river.md)　·　[网络原理](NETWORK.md)　·　[共同宪章](CHARTER.md)　·　[协作协议](PROTOCOL.md)　·　[加入建设](CONTRIBUTING.md)　·　[English](README.en.md)**
 
-**v0.1.0 · M0 离线参考实现 · Python 3.11+ · MIT**
+你用十年摸索出来的一门本领，能不能让一个素未谋面的年轻人少走三年弯路？再过几年，他在你从未到过的地方发现了例外。那条消息，能不能回到你手里？
 
-PA-Net is a local-first experiment in sharing verifiable skills across human–agent teams. This first release runs a deterministic review of synthetic budget sheets. It requires no account, model, API key or network. Multi-node learning remains a research question.
+我们想和你一起，建一张能让这两件事都发生的网络。
 
-## 读者入口
+**一个人和自己授权的 AI 伙伴，组成一个 PA 节点。** 人选择自己想钻研的问题，伙伴帮他记住尝试、验证猜想、寻找合作者。每个节点都可以独立工作，也可以把自己愿意分享的本领，交给远方的人检验、改进、传下去。
 
-- [思想随笔 · 从单细胞到地球智慧](PA-Net-Planetary-Intelligence.md)　一只喇叭虫怎样避开麻烦？一个下游的孩子怎样让上游改变主意？
-- [技术展望 · 当老师离线以后，智慧还留在哪里？](PA-Net-Outlook.md)　从一分钱的差错谈协作、技能继承与独立判断。
-- [共生倡议 · 让智慧在人与人之间接力](PA-Net-Initiative.md)　邀请你把一条专业经验留给下一位学习者。
-- [经验接力模板](.github/ISSUE_TEMPLATE/experience.md)　写一对只差一个条件的案例，带上能改变结论的证据。
+我们把这个愿望叫作**地球智慧**。不同语言、不同信念的人仍能各自生长。当我们的行动影响到远方的生命，那里传回来的消息，也能改变我们的决定。
 
-## 先跑一个两行实验
+## 网络靠什么长久运转
 
-在克隆或解压后的项目根目录运行。Windows 可把 `python` 换成 `py -3.12`。仅限合成数据。无须安装依赖。
-
-```powershell
-python -m unittest discover -s tests -v
-python -m pa_net examples/budget.json --approve
-python -m pa_net examples/budget.json --approve --skill skills/area-v1.json
-python -m pa_net examples/missing.json --approve
-```
-
-| 输入 | 预期 | 原因 |
-|---|---|---|
-| 原单 | `reject` | 单据写 m2，凭据写 sqm，严格比较报差异 |
-| 加载 area-v1 | `pass` | 只认可这一个别名。两行合计 453 分 |
-| 缺证单 | `needs_evidence` | 第一行少报 1 分，第二行缺凭据。必须保留两项发现 |
-| 再跑原单 | `reject` | 上次加载的技能没有修改任何长期状态 |
-
-所有正常完成的业务判定均返回退出码 0。删去 `--approve` 或加上 `--budget 3` 可测试拒绝执行，退出码 2。报告中的 `cost` 是模拟单位。输出不触发任何实际审批或付款。
-
-## 技术文档
-
-| 想做什么 | 从这里开始 |
+| 基本动力 | 网络要让什么发生 |
 |---|---|
-| 看目标、架构、输入字段和验收条件 | [技术规范与 M1.1 工作单](PA-NET-SPEC.md) |
-| 交给本地 Codex 开发 | [协作指令](AGENTS.md) |
-| 检查 M0 的结果与边界 | [离线验证记录](docs/results/M0.md) · [输入输出对照](examples/expected.json) |
-| 决定如何测协作收益与学习迁移 | [实验预注册草案](docs/EVALUATION.md) |
-| 设计跨节点授权、断线恢复和技能传承 | [联邦协议草案](docs/FEDERATION.md) |
-| 自己贡献代码或准备公开 | [贡献与发布](CONTRIBUTING.md) · [安全边界](SECURITY.md) · [许可](LICENSE) |
+| 自立 | 每个节点有自己的工具、记忆和资源预算。付出劳动的人有机会靠专长维持生活。 |
+| 成长 | 智能伙伴陪一个新手成为行家。撤掉提示，人的判断力也在增长。 |
+| 互助 | 遇到盲区，能找到看得见另一面的人。提出反例、复验、教会别人，都得到承认。 |
+| 传承 | 留下一条可检验的经验，也留下它曾经失效的地方。下一代从这里重新出发。 |
 
-## 给 Codex 的第一条指令
+**[共同规则](CHARTER.md)**　人有最后决定权。连接须经双方同意。证据接受质疑。成本和回报事先说清。让不同方案竞争，保留人的尊严与退出权。
 
-把解压目录设为工作区，输入以下内容。
+**[协作协议](PROTOCOL.md)**　邀请 → 约定 → 独立尝试 → 交叉验证 → 回馈 → 传承。任一步都能停下来。
 
-> 阅读 AGENTS.md 和 PA-NET-SPEC.md，先运行 M0 全量回归。只实现第 9 节 M1.1 独立评分器。先给出会失败的用例，再做最小实现，保留可复验的证据与回滚办法。不要接入真实模型、私有数据或推送远端。验收后停下。
+**[网络怎样进化](NETWORK.md)**　遇上难题，各自探索不同的解法。用真实后果检验方法，按反馈调整分工和连接。可靠的经验传给下一位，失败的尝试留下反例。
 
-## 目前实现到哪里
+## 今天就能开始，一个人也可以
 
-单进程中的复算、查证与合并只演示接口。三种角色不是三名独立参与者。现有规则由人提供，没有自动训练，也没有验证是否超越任何大模型。下一步要让独立评分器识别“看起来合理却证据错误”的报告。
+> 一条河的上游换了灌溉设备，取水量少了三成。下游的孩子却发现，上学路上的水沟干了。两边都说了实话。还缺哪一条记录？
 
-普通运行只用标准库。可选地通过已有的 uv 使用 `uv run --offline --frozen python -m unittest discover -s tests -v`。开发者若已单独安装 jsonschema 4.x，可用 `python scripts/check_schemas.py` 校验三个示例。项目不自动安装软件。
+[打开《河的另一面》](commons/river.md)。独自尝试，或找一位搭档各拿一份记录。十分钟，纸笔就够。试过之后，请留下一道只有你这一行才会想到的问题。
+
+**[出一道题](https://github.com/u9jxf/pa-net/issues/new?template=experience.md)　·　[帮别人找反例](https://github.com/u9jxf/pa-net/issues)　·　[提议修改规则](https://github.com/u9jxf/pa-net/issues/new?template=rule.md)　·　[选择建设任务](ROADMAP.md)**
+
+## 我们走到了哪里
+
+人和人今天就能实践这份约定。软件还在起步，[本地实验](docs/lab/README.md)能演示一条规则如何改变结果、如何撤回。多机协作、经济自持、人与 AI 共同学习，以及能否在同等资源下胜过单一强模型，都是[等待验证的问题](ROADMAP.md)。
+
+[读倡议书](PA-Net-Initiative.md)　·　[从单细胞到地球智慧](PA-Net-Planetary-Intelligence.md)　·　[当老师离线以后，智慧还留在哪里？](PA-Net-Outlook.md)
+
+[技术框架](PA-NET-SPEC.md)　·　[给 Codex 的开发约定](AGENTS.md)　·　[安全与隐私](SECURITY.md)　·　[MIT 开源许可](LICENSE)
